@@ -1,0 +1,134 @@
+/* CONTAINER GERAL */
+.prescricao-container {
+  min-height: 100vh;
+  background: #f5f7fb;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CABEÇALHO */
+.prescricao-header {
+  background: #0b2c5f;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #fff;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* CONTEÚDO */
+.prescricao-content {
+  flex: 1;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.titulo-pagina {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* SELEÇÃO DO ALUNO */
+.select-aluno {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.select-aluno label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.select-aluno select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.btn-salvar {
+  margin-top: 6px;
+  background: #a7e800;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* CARD DO ALUNO */
+.card-aluno {
+  background: linear-gradient(180deg, #0f3a78, #1f63c5);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.card-aluno hr {
+  border: none;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+  margin: 10px 0;
+}
+
+.observacao {
+  margin-top: 6px;
+}
+
+/* LISTA DE TREINOS */
+.lista-treinos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lista-header h3 {
+  font-size: 16px;
+}
+
+.btn-editar {
+  background: #a7e800;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* CARD TREINO */
+.card-treino {
+  background: linear-gradient(180deg, #0f3a78, #1f63c5);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+  .prescricao-content {
+    padding-bottom: 80px;
+  }
+}

@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+.ex-prof-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f3a78, #1f63c5);
+  display: flex;
+  flex-direction: column;
+}
+
+.ex-prof-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: 700;
+}
+
+.ex-prof-content {
+  flex: 1;
+  padding: 16px;
+}
+
+.ex-prof-content h2 {
+  color: #a7e800;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.ex-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* CARD */
+.ex-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* INPUTS */
+.ex-card input {
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 2px solid #0f3a78;
+  outline: none;
+  background: #f8f9fb;
+  color: #08224c;
+}
+
+.ex-card input:focus {
+  border-color: #a7e800;
+  background: #ffffff;
+}
+
+/* BOTÕES */
+.btn-remover {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: #c53030;
+  cursor: pointer;
+}
+
+.btn-add {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #a7e800;
+  color: #08224c;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* DESKTOP */
+@media (min-width: 600px) {
+  .ex-card {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+}
