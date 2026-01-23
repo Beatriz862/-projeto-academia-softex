@@ -1,19 +1,16 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import FooterProf from "../components/FooterProf";
+import { Link } from "react-router-dom";
+import FooterAluno from "../components/FooterAluno";
 import "../style/PrescricaoTreino.css";
-import { User, Menu, LogOut } from "lucide-react";
+import { User } from "lucide-react";
 
 export default function PrescricaoTreino() {
-  const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
-
   const alunos = [
     { id: 1, nome: "Roberto Carlos" },
     { id: 2, nome: "Ana Pereira" },
   ];
 
-  const [alunoSelecionado, setAlunoSelecionado] = useState<number>(1);
+  const [alunoSelecionado, setAlunoSelecionado] = useState(1);
 
   const dadosAluno = {
     sexo: "M",
@@ -32,10 +29,6 @@ export default function PrescricaoTreino() {
     { id: 4, nome: "Costas e Bíceps" },
   ];
 
-  function irParaTiposTreino() {
-    navigate("/tipos-de-treino");
-  }
-
   return (
     <div className="prescricao-container">
       {/* CABEÇALHO */}
@@ -44,29 +37,13 @@ export default function PrescricaoTreino() {
           <User size={22} />
           <span>Professor</span>
         </div>
-
-        <Menu
-          size={26}
-          className="menu-icon"
-          onClick={() => setMenuAberto(!menuAberto)}
-        />
       </header>
-
-      {/* MENU LATERAL DIREITO */}
-      {menuAberto && (
-        <div className="menu-lateral">
-          <button onClick={() => navigate("/login")}>
-            <LogOut size={18} />
-            Sair
-          </button>
-        </div>
-      )}
 
       {/* CONTEÚDO */}
       <main className="prescricao-content">
         <h2 className="titulo-pagina">Prescrição de Treino</h2>
 
-        {/* SELEÇÃO DO ALUNO */}
+        {/* Seleção do aluno */}
         <div className="select-aluno">
           <label>Aluno</label>
           <select
@@ -104,11 +81,9 @@ export default function PrescricaoTreino() {
         <div className="lista-treinos">
           <div className="lista-header">
             <h3>Lista de Treinos</h3>
-
-            {/* BOTÃO EDITAR TIPOS */}
-            <button className="btn-editar" onClick={irParaTiposTreino}>
-              Editar Tipos
-            </button>
+            <Link to={`/tipos-de-treino/${alunoSelecionado}`}>
+              <button className="btn-editar">Editar Tipos de Treino</button>
+            </Link>
           </div>
 
           {treinos.map((treino) => (
@@ -123,7 +98,8 @@ export default function PrescricaoTreino() {
         </div>
       </main>
 
-      <FooterProf />
+      {/* RODAPÉ */}
+      <FooterAluno />
     </div>
   );
 }

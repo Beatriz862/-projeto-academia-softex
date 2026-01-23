@@ -14,7 +14,7 @@ export default function FooterAluno() {
         </button>
 
 
-        <button onClick={() => navigate("/HistoricoAluno")}>
+        <button onClick={() => navigate("/Exercicios")}>
           <Layers />
           <span>Histórico do Aluno</span>
         </button>

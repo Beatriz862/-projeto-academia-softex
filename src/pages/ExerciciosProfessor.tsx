@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { User, Plus, Trash2 } from "lucide-react";
+import FooterAluno from "../components/FooterAluno";
 import "../style/ExerciciosProfessor.css";
-import FooterProf from "../components/FooterProf";
 
 interface Exercicio {
   id: number;
@@ -110,7 +110,7 @@ export default function ExerciciosProfessor() {
         </button>
       </main>
 
-      <FooterProf />
+      <FooterAluno />
     </div>
   );
 }

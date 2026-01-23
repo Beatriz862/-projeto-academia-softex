@@ -13,7 +13,6 @@ import PerfilAluno from "./pages/PerfilAluno";
 
 /* professor */
 import LoginProfessor from "./pages/LoginProfessor";
-import PerfilProf from "./pages/PerfilProf";
 import PrescricaoTreino from "./pages/PrescricaoTreino";
 import TiposDeTreino from "./pages/TiposDeTreino";
 import AvaliacaoFisicaProf from "./pages/AvaliacaoFisicaProf";
@@ -32,19 +31,22 @@ export default function App() {
         <Route path="/DashboardAluno" element={<DashboardAluno />} />
         <Route path="/LstTreinoAluno" element={<Treinos />} />
         <Route path="/exercicios" element={<Exercicios />} />
-        <Route path="/HistoricoAluno" element={<AvaliacaoFisicaAluno />} />
+        <Route path="/AvaliacacaoFisicaAluno" element={<AvaliacaoFisicaAluno />} />
         <Route path="/Gameficacao" element={<Gameficacao />} />
         <Route path="/PerfilAluno" element={<PerfilAluno />} />
 
         {/* ================= PROFESSOR ================= */}
         <Route path="/LoginProfessor" element={<LoginProfessor />} />
-        <Route path="/PerfilProf" element={<PerfilProf />} />
         <Route path="/PrescricaoTreino" element={<PrescricaoTreino />} />
-        <Route path="/tipos-de-treino" element={<TiposDeTreino />} />
+        <Route path="/tipos-de-treino/:alunoId" element={<TiposDeTreino />} />
         <Route path="/AvaliacaoFisicaProf" element={<AvaliacaoFisicaProf />} />
         <Route path="/exercicios/:treinoId" element={<ExerciciosProfessor />} />
-
-      
+        
+        {/* 👉 mesma página de exercícios, mas em modo PROFESSOR */}
+        <Route
+          path="/exercicios-prof/:treinoId"
+          element={<Exercicios modo="professor" />}
+        />
       </Routes>
     </Router>
   );

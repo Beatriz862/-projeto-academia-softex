@@ -1,6 +1,5 @@
-import { Menu, User, LogOut } from "lucide-react";
+import { Menu, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 import "../style/LstTreinoAluno.css";
 import CircularChart from "../components/CircularChart";
 import FooterAluno from "../components/FooterAluno";
@@ -45,43 +44,15 @@ const CardTreinoAluno = ({ titulo, professor, imagem }: CardTreinoAlunoProps) =>
 };
 
 export default function LstTreinoAluno() {
-  const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
-
-  function sair() {
-    navigate("/login");
-  }
-
   return (
     <div className="TelaDashboard">
-      {/* ===== HEADER ===== */}
+      {/* ===== CABEÇALHO ===== */}
       <header className="HeaderDashboard">
         <div className="HeaderUsuario">
           <User size={26} />
           <span>Olá, Jorge</span>
         </div>
-
-        <Menu
-          size={26}
-          className="IconeMenu"
-          onClick={() => setMenuAberto(true)}
-        />
       </header>
-
-      {/* ===== MENU LATERAL ===== */}
-      {menuAberto && (
-        <div className="MenuOverlay" onClick={() => setMenuAberto(false)}>
-          <div
-            className="MenuLateral"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="BtnSair" onClick={sair}>
-              <LogOut size={16} />
-              Sair
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* ===== TÍTULO ===== */}
       <h2 className="TituloDashboard">Lista de Treinos</h2>
@@ -93,44 +64,45 @@ export default function LstTreinoAluno() {
         </div>
 
         <div className="ListaDeTreinos">
-          <CardTreinoAluno
-            titulo="Peito e Bíceps"
-            professor="Paulo Pascal"
-            imagem={imgDefaultMusculo}
-          />
+        <CardTreinoAluno
+          titulo="Peito e Bíceps"
+          professor="Paulo Pascal"
+          imagem={imgDefaultMusculo}
+        />
 
-          <CardTreinoAluno
-            titulo="Costas e Tríceps"
-            professor="Juliana Castro"
-            imagem={costasImg}
-          />
+        <CardTreinoAluno
+          titulo="Costas e Tríceps"
+          professor="Juliana Castro"
+          imagem={costasImg}
+        />
 
-          <CardTreinoAluno
-            titulo="Pernas"
-            professor="Marcos Ventura"
-            imagem={pernasImg}
-          />
+        <CardTreinoAluno
+          titulo="Pernas"
+          professor="Marcos Ventura"
+          imagem={pernasImg}
+        />
 
-          <CardTreinoAluno
-            titulo="Ombros"
-            professor="Amanda Dias"
-            imagem={ombrosImg}
-          />
+        <CardTreinoAluno
+          titulo="Ombros"
+          professor="Amanda Dias"
+          imagem={ombrosImg}
+        />
 
-          <CardTreinoAluno
-            titulo="HIIT"
-            professor="Roberto Maia"
-            imagem={hiitImg}
-          />
+        <CardTreinoAluno
+          titulo="HIIT"
+          professor="Roberto Maia"
+          imagem={hiitImg}
+        />
 
-          <CardTreinoAluno
-            titulo="Abdômen"
-            professor="Clara Nogueira"
-            imagem={absImg}
-          />
+        <CardTreinoAluno
+          titulo="Abdômen"
+          professor="Clara Nogueira"
+          imagem={absImg}
+        />
         </div>
       </main>
 
+    
       <FooterAluno />
     </div>
   );

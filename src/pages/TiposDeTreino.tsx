@@ -1,15 +1,8 @@
-import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState } from "react";
-import FooterProf from "../components/FooterProf";
+import FooterAluno from "../components/FooterAluno";
 import "../style/TiposDeTreino.css";
-import {
-  User,
-  Plus,
-  Trash2,
-  Dumbbell,
-  Menu,
-  LogOut,
-} from "lucide-react";
+import { User, Plus, Trash2, Dumbbell } from "lucide-react";
 
 type TipoTreino = {
   id: number;
@@ -17,8 +10,7 @@ type TipoTreino = {
 };
 
 export default function TiposDeTreino() {
-  const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
+  const { alunoId } = useParams();
 
   const [tipos, setTipos] = useState<TipoTreino[]>([
     { id: 1, nome: "Peito e Bíceps" },
@@ -27,7 +19,7 @@ export default function TiposDeTreino() {
 
   const [novoTipo, setNovoTipo] = useState("");
 
-  function adicionarTipo() {
+  const adicionarTipo = () => {
     if (!novoTipo.trim()) return;
 
     setTipos((prev) => [
@@ -36,15 +28,11 @@ export default function TiposDeTreino() {
     ]);
 
     setNovoTipo("");
-  }
+  };
 
-  function removerTipo(id: number) {
+  const removerTipo = (id: number) => {
     setTipos((prev) => prev.filter((t) => t.id !== id));
-  }
-
-  function sair() {
-    navigate("/LoginProfessor");
-  }
+  };
 
   return (
     <div className="tipos-container">
@@ -54,36 +42,14 @@ export default function TiposDeTreino() {
           <User size={22} />
           <span>Professor</span>
         </div>
-
-        <button
-          className="btn-menu"
-          onClick={() => setMenuAberto(!menuAberto)}
-        >
-          <Menu size={24} />
-        </button>
       </header>
-
-      {/* MENU LATERAL */}
-      <aside className={`menu-lateral ${menuAberto ? "aberto" : ""}`}>
-        <button className="btn-sair" onClick={sair}>
-          <LogOut size={18} />
-          Sair
-        </button>
-      </aside>
-
-      {/* OVERLAY */}
-      {menuAberto && (
-        <div
-          className="overlay"
-          onClick={() => setMenuAberto(false)}
-        />
-      )}
 
       {/* CONTEÚDO */}
       <main className="tipos-content">
         <h2 className="titulo">Tipos de Treino</h2>
-        <p className="subtitulo">Gerenciamento de treinos</p>
+        <p className="subtitulo">Aluno #{alunoId}</p>
 
+        {/* ADICIONAR */}
         <div className="add-tipo">
           <input
             type="text"
@@ -97,6 +63,7 @@ export default function TiposDeTreino() {
           </button>
         </div>
 
+        {/* LISTA */}
         <div className="lista-tipos">
           {tipos.map((t) => (
             <div key={t.id} className="card-tipo">
@@ -116,7 +83,7 @@ export default function TiposDeTreino() {
         </div>
       </main>
 
-      <FooterProf />
+      <FooterAluno />
     </div>
   );
 }

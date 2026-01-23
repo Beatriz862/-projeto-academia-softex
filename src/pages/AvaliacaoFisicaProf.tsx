@@ -1,85 +1,188 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Menu, User, LogOut, Pencil } from "lucide-react";
-import FooterProf from "../components/FooterProf";
-import "../style/AvaliacaoFisicaProf.css";
+import { Link } from "react-router-dom";
+import { Menu, User } from "lucide-react";
+import FooterAluno from "../components/FooterAluno";
 
 export default function AvaliacaoFisicaProf() {
-  const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
+  const alunos = [
+    { id: 1, nome: "Roberto Carlos" },
+    { id: 2, nome: "Fernanda Dias" },
+  ];
 
-  const aluno = {
-    nome: "Roberto Carlos",
+  const [alunoSelecionado, setAlunoSelecionado] = useState(1);
+
+  // DADOS FIXOS 
+  const dadosBasicos = {
+    sexo: "M",
     idade: 30,
-    sexo: "Masculino",
-    peso: "89 kg",
-    altura: "1.87 m",
-    objetivo: "Hipertrofia",
-    restricoes: "Nenhuma",
-    frequencia: "5x por semana",
-    historicoLesao: "Joelho direito",
+    peso: 89,
+    altura: 1.87,
+    gorduraAtual: "--",
+    gorduraIdeal: "--",
+  };
+
+  const perimetros = {
+    torax: "--",
+    cintura: "--",
+    abdomen: "--",
+    quadril: "--",
+    bracoDir: "--",
+    bracoEsq: "--",
+    coxaDir: "--",
+    coxaEsq: "--",
+    panturrilhaDir: "--",
+    panturrilhaEsq: "--",
+  };
+
+  const dobrasCutaneas = {
+    torax: "--",
+    abdomen: "--",
+    coxa: "--",
+    triceps: "--",
+    supraIliaca: "--",
+    axilar: "--",
+    subescapular: "--",
+  };
+
+  const bioimpedancia = {
+    peso: "--",
+    estatura: "--",
+    resistencia: "--",
+    reactancia: "--",
+    gorduraDiagnostico: "--",
+    pesoMagra: "--",
+    massaOssea: "--",
+    pesoDesejado: "--",
+    gorduraAtual: "--",
+    valorCalorico: "--",
+    metabolismoBasal: "--",
+    valorSugerido: "--",
   };
 
   return (
-    <div className="AvaliacaoContainer">
-      {/* HEADER */}
-      <header className="AvaliacaoHeader">
-        <div className="HeaderUser">
-          <User size={22} />
-          <span>Olá, Professor</span>
-        </div>
+    <div>
 
-        <Menu
-          size={26}
-          onClick={() => setMenuAberto(!menuAberto)}
-          className="MenuIcon"
-        />
-      </header>
+       {/* Topo */}
+        <header className="Header">
+            <div className="HeaderPag">
+            <User size={26} />
+            <span>Olá, Jorge</span>
+            </div>
+            <Menu size={28} />
+        </header>
 
-      {/* MENU LATERAL */}
-      {menuAberto && (
-        <div className="MenuLateral">
-          <button onClick={() => navigate("/login")}>
-            <LogOut size={18} />
-            Sair
-          </button>
-        </div>
-      )}
+      {/* Titulo */}
+      <h2 className="TituloPag">
+        Avaliação Fisica
+      </h2>
+        
 
-      <h2 className="TituloPagina">Avaliação Física do Aluno</h2>
+    
 
-      {/* CARD – DADOS PESSOAIS */}
-      <section className="Card">
-        <div className="CardHeader">
-          <h3>Dados do Aluno</h3>
-          <button className="BtnEditar">
-            <Pencil size={16} /> Editar
-          </button>
-        </div>
+      {/* Seleção do aluno */}
+      <h2>Aluno:</h2>
+      <select
+        value={alunoSelecionado}
+        onChange={(e) => setAlunoSelecionado(Number(e.target.value))}
+      >
+        {alunos.map((aluno) => (
+          <option key={aluno.id} value={aluno.id}>
+            {aluno.nome}
+          </option>
+        ))}
+      </select>
 
-        <p><strong>Nome:</strong> {aluno.nome}</p>
-        <p><strong>Idade:</strong> {aluno.idade}</p>
-        <p><strong>Sexo:</strong> {aluno.sexo}</p>
-        <p><strong>Peso:</strong> {aluno.peso}</p>
-        <p><strong>Altura:</strong> {aluno.altura}</p>
-      </section>
+      <h1>Avaliação Física</h1>
 
-      {/* CARD – CONTROLE DO PROFESSOR */}
-      <section className="Card">
-        <div className="CardHeader">
-          <h3>Controle de Treino</h3>
-          <button className="BtnEditar">
-            <Pencil size={16} /> Editar
-          </button>
-        </div>
+      {/* DADOS BÁSICOS */}
+      <div>
+        <h3>Dados Básicos</h3>
 
-        <p><strong>Objetivo:</strong> {aluno.objetivo}</p>
-        <p><strong>Frequência:</strong> {aluno.frequencia}</p>
-        <p><strong>Restrições Médicas:</strong> {aluno.restricoes}</p>
-        <p><strong>Histórico de Lesões:</strong> {aluno.historicoLesao}</p>
-      </section>
+        <p>Sexo: {dadosBasicos.sexo}</p>
+        <p>Idade: {dadosBasicos.idade}</p>
+        <p>Peso: {dadosBasicos.peso}</p>
+        <p>Altura: {dadosBasicos.altura}</p>
 
-      <FooterProf />
+        <p>Gordura atual: {dadosBasicos.gorduraAtual}</p>
+        <p>Gordura ideal: {dadosBasicos.gorduraIdeal}</p>
+
+        <Link to="/editar-dados-basicos">
+          <button>Editar</button>
+        </Link>
+      </div>
+
+      {/* PERÍMETROS */}
+      <div>
+        <h3>Perímetros (cm)</h3>
+
+        <p>Tórax: {perimetros.torax}</p>
+        <p>Cintura: {perimetros.cintura}</p>
+        <p>Abdomen: {perimetros.abdomen}</p>
+        <p>Quadril: {perimetros.quadril}</p>
+
+        <p>Braço Dir: {perimetros.bracoDir}</p>
+        <p>Braço Esq: {perimetros.bracoEsq}</p>
+
+        <p>Coxa Dir: {perimetros.coxaDir}</p>
+        <p>Coxa Esq: {perimetros.coxaEsq}</p>
+
+        <p>Panturrilha Dir: {perimetros.panturrilhaDir}</p>
+        <p>Panturrilha Esq: {perimetros.panturrilhaEsq}</p>
+
+        <Link to="/editar-perimetros">
+          <button>Editar</button>
+        </Link>
+      </div>
+
+      {/* DOBRAS CUTÂNEAS */}
+      <div>
+        <h3>Dobras Cutâneas</h3>
+
+        <h4>Masculino</h4>
+        <p>Tórax: {dobrasCutaneas.torax}</p>
+        <p>Abdomen: {dobrasCutaneas.abdomen}</p>
+        <p>Coxa: {dobrasCutaneas.coxa}</p>
+
+        <h4>Feminino</h4>
+        <p>Tríceps: {dobrasCutaneas.triceps}</p>
+        <p>Supra-ilíaca: {dobrasCutaneas.supraIliaca}</p>
+        <p>Axilar: {dobrasCutaneas.axilar}</p>
+        <p>Subescapular: {dobrasCutaneas.subescapular}</p>
+
+        <Link to="/editar-dobras">
+          <button>Editar</button>
+        </Link>
+      </div>
+
+      {/* BIOIMPEDÂNCIA */}
+      <div>
+        <h3>Bioimpedância</h3>
+
+        <p>Peso: {bioimpedancia.peso}</p>
+        <p>Estatura: {bioimpedancia.estatura}</p>
+        <p>Resistência: {bioimpedancia.resistencia}</p>
+        <p>Reactância: {bioimpedancia.reactancia}</p>
+
+        <p>Gordura Diagnóstico: {bioimpedancia.gorduraDiagnostico}</p>
+        <p>Peso Magro: {bioimpedancia.pesoMagra}</p>
+        <p>Massa Óssea: {bioimpedancia.massaOssea}</p>
+
+        <p>Peso Desejado: {bioimpedancia.pesoDesejado}</p>
+        <p>% Gordura Atual: {bioimpedancia.gorduraAtual}</p>
+
+        <p>Valor Calórico Atual: {bioimpedancia.valorCalorico}</p>
+        <p>Metabolismo Basal: {bioimpedancia.metabolismoBasal}</p>
+
+        <p>Valor Sugerido de Calorias: {bioimpedancia.valorSugerido}</p>
+
+        <Link to="/editar-bioimpedancia">
+          <button>Editar</button>
+        </Link>
+      </div>
+
+
+        {/* RODAPÉ */}
+      <FooterAluno />
     </div>
   );
 }

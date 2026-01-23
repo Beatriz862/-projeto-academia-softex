@@ -1,31 +1,21 @@
-/* ================= RESET ================= */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* ================= CONTAINER ================= */
 .PerfilContainer {
   min-height: 100vh;
   background: #f4f6fa;
   padding-bottom: 90px;
-  font-family: "Inter", sans-serif;
 }
 
-/* ================= HEADER ================= */
+/* HEADER */
 .PerfilHeader {
   background: #0b2a57;
-  color: #ffffff;
-  padding: 14px 16px;
+  color: #fff;
+  padding: 14px;
   display: flex;
-  align-items: center;
   gap: 8px;
+  align-items: center;
   font-weight: 800;
-  font-size: 15px;
 }
 
-/* ================= FOTO ================= */
+/* FOTO */
 .FotoBox {
   display: flex;
   flex-direction: column;
@@ -41,7 +31,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #fff;
 }
 
 .BtnFoto {
@@ -51,14 +41,14 @@
   color: #1f63c5;
   cursor: pointer;
   display: flex;
-  align-items: center;
   gap: 4px;
+  align-items: center;
 }
 
-/* ================= BOX ================= */
+/* BOX */
 .BoxPerfil {
-  background: #ffffff;
-  margin: 14px 16px;
+  background: #fff;
+  margin: 14px;
   padding: 16px;
   border-radius: 14px;
 }
@@ -67,10 +57,9 @@
   font-size: 14px;
   font-weight: 900;
   margin-bottom: 12px;
-  color: #0b2a57;
 }
 
-/* ================= CAMPOS ================= */
+/* CAMPOS */
 .Campo {
   display: flex;
   flex-direction: column;
@@ -89,7 +78,6 @@
   border: none;
   background: #eaeaea;
   font-size: 12px;
-  outline: none;
 }
 
 .Linha {
@@ -98,12 +86,11 @@
   margin-top: 10px;
 }
 
-/* ================= FREQUÊNCIA ================= */
+/* CARTELA */
 .ResumoDias {
   font-size: 13px;
   font-weight: 800;
   margin-bottom: 8px;
-  color: #0b2a57;
 }
 
 .CartelaDias {
@@ -114,7 +101,7 @@
 
 .Dia {
   height: 14px;
-  background: #dddddd;
+  background: #ddd;
   border-radius: 6px;
 }
 
@@ -126,33 +113,10 @@
   display: block;
   margin-top: 8px;
   font-size: 11px;
-  color: #555555;
+  color: #555;
 }
 
-/* ================= BOTÃO SAIR ================= */
-.BtnSairPerfil {
-  margin: 20px 16px 0;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
-  background: #0b2a57;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.BtnSairPerfil:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
-}
-
-/* ================= RESPONSIVO ================= */
+/* RESPONSIVO */
 @media (max-width: 480px) {
   .Linha {
     flex-direction: column;

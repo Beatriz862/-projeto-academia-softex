@@ -1,6 +1,5 @@
-import { Menu, User, LogOut } from "lucide-react";
+import { Menu, User } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "../style/Exercicios.css";
 import FooterAluno from "../components/FooterAluno";
 import peitoImg from "../assets/peito-biceps.png";
@@ -19,9 +18,6 @@ type Exercicio = {
 };
 
 export default function Exercicios() {
-  const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
-
   const [exercicios, setExercicios] = useState<Exercicio[]>([
     {
       id: 1,
@@ -42,6 +38,16 @@ export default function Exercicios() {
         { id: 1, reps: 12, concluida: false },
         { id: 2, reps: 12, concluida: false },
         { id: 3, reps: 12, concluida: false },
+      ],
+    },
+    {
+      id: 3,
+      nome: "Crucifixo Inclinado",
+      peso: 14,
+      series: [
+        { id: 1, reps: 15, concluida: false },
+        { id: 2, reps: 15, concluida: false },
+        { id: 3, reps: 15, concluida: false },
       ],
     },
   ]);
@@ -65,12 +71,10 @@ export default function Exercicios() {
 
   function alterarPeso(exId: number, peso: number) {
     setExercicios((prev) =>
-      prev.map((ex) => (ex.id === exId ? { ...ex, peso } : ex))
+      prev.map((ex) =>
+        ex.id === exId ? { ...ex, peso } : ex
+      )
     );
-  }
-
-  function sair() {
-    navigate("/login");
   }
 
   return (
@@ -81,71 +85,55 @@ export default function Exercicios() {
           <User size={22} />
           <span>Olá, Jorge</span>
         </div>
-        <Menu size={26} onClick={() => setMenuAberto(true)} />
+        <Menu size={26} />
       </header>
 
-      {/* MENU LATERAL */}
-      {menuAberto && (
-        <div className="MenuOverlay" onClick={() => setMenuAberto(false)}>
-          <div
-            className="MenuLateral"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="BtnSair" onClick={sair}>
-              <LogOut size={16} />
-              Sair
-            </button>
-          </div>
-        </div>
-      )}
+      {/* BANNER */}
+      <div className="BannerExercicio">
+        <img src={peitoImg} alt="Peito e Bíceps" />
+      </div>
 
-      {/* CONTEÚDO */}
-      <div className="Conteudo">
-        {/* TÍTULO PRINCIPAL */}
-        <h1 className="TituloDashboard">Exercícios</h1>
+      <h2 className="TituloSessao">Peito e Bíceps</h2>
 
-        {/* BANNER */}
-        <div className="BannerExercicio">
-          <img src={peitoImg} alt="Peito e Bíceps" />
-        </div>
+      {/* LISTA DE EXERCÍCIOS */}
+      <div className="ListaExercicios">
+        {exercicios.map((exercicio) => (
+          <div key={exercicio.id} className="CardExercicio">
+            <span className="NomeExercicio">{exercicio.nome}</span>
 
-        <h2 className="TituloSessao">Peito e Bíceps</h2>
-
-        {/* LISTA */}
-        <div className="ListaExercicios">
-          {exercicios.map((exercicio) => (
-            <div key={exercicio.id} className="CardExercicio">
-              <span className="NomeExercicio">{exercicio.nome}</span>
-
-              <div className="Series">
-                {exercicio.series.map((serie) => (
-                  <button
-                    key={serie.id}
-                    className={`Serie ${
-                      serie.concluida ? "concluida" : ""
-                    }`}
-                    onClick={() =>
-                      toggleSerie(exercicio.id, serie.id)
-                    }
-                  >
-                    Série {serie.id} · {serie.reps} reps
-                  </button>
-                ))}
-              </div>
-
-              <div className="Peso">
-                <input
-                  type="number"
-                  value={exercicio.peso}
-                  onChange={(e) =>
-                    alterarPeso(exercicio.id, Number(e.target.value))
+            <div className="Series">
+              {exercicio.series.map((serie) => (
+                <button
+                  key={serie.id}
+                  className={`Serie ${
+                    serie.concluida ? "concluida" : ""
+                  }`}
+                  onClick={() =>
+                    toggleSerie(exercicio.id, serie.id)
                   }
-                />
-                <span>kg</span>
-              </div>
+                >
+                  <span>
+                    Série {serie.id} · {serie.reps} reps
+                  </span>
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
+
+            <div className="Peso">
+              <input
+                type="number"
+                value={exercicio.peso}
+                onChange={(e) =>
+                  alterarPeso(
+                    exercicio.id,
+                    Number(e.target.value)
+                  )
+                }
+              />
+              <span>kg</span>
+            </div>
+          </div>
+        ))}
       </div>
 
       <FooterAluno />

@@ -1,13 +1,12 @@
 import {
   ClipboardList,
   Layers,
+  BarChart3,
   Trophy,
   User,
   Menu,
-  LogOut,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 import CircularChart from "../components/CircularChart";
 import FooterAluno from "../components/FooterAluno";
@@ -15,52 +14,29 @@ import "../style/DashboardAluno.css";
 
 export default function DashboardAluno() {
   const navigate = useNavigate();
-  const [menuAberto, setMenuAberto] = useState(false);
-
-  function sair() {
-    navigate("/login");
-  }
 
   return (
     <div className="TelaDashboard">
-      {/* ===== HEADER ===== */}
+     
       <header className="HeaderDashboard">
         <div className="HeaderUsuario">
           <User size={26} />
-          <span>Olá, Jóge</span>
+          <span>Olá, Gleyde</span>
         </div>
 
         <button
-          className="HeaderMenuButton"
-          onClick={() => setMenuAberto(true)}
-          aria-label="Abrir menu"
+          className="HeaderMenuButton HeaderMenuRight"
+          onClick={() => navigate("/PerfilAluno")}
+          aria-label="Abrir perfil"
         >
           <Menu size={22} />
         </button>
-      </header>
+      </header> 
 
-      {/* ===== MENU LATERAL ===== */}
-      {menuAberto && (
-        <div
-          className="MenuOverlay"
-          onClick={() => setMenuAberto(false)}
-        >
-          <div
-            className="MenuLateral"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="BtnSair" onClick={sair}>
-              <LogOut size={18} />
-              Sair
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ===== TÍTULO ===== */}
+      
       <h2 className="TituloDashboard">Página Inicial</h2>
 
-      {/* ===== CONTEÚDO ===== */}
+      
       <main className="ConteudoDashboard">
         <div className="GraficoContainer">
           <CircularChart value={65} />

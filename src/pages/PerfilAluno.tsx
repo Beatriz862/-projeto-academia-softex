@@ -1,13 +1,10 @@
 import { useState } from "react";
-import { User, Camera, LogOut } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { User, Camera } from "lucide-react";
 import "../style/PerfilAluno.css";
 import MenuInferior from "../components/FooterAluno";
 
 export default function PerfilAluno() {
-  const navigate = useNavigate();
-
-  const [nome, setNome] = useState("Jorge Silva Gomes");
+  const [nome, setNome] = useState("Gleyde");
   const [idade, setIdade] = useState(22);
   const [peso, setPeso] = useState(65);
   const [altura, setAltura] = useState(1.65);
@@ -36,7 +33,7 @@ export default function PerfilAluno() {
         </label>
       </div>
 
-      {/* DADOS */}
+      {/* DADOS PESSOAIS */}
       <section className="BoxPerfil">
         <h3>Informações Pessoais</h3>
 
@@ -76,7 +73,7 @@ export default function PerfilAluno() {
         </div>
       </section>
 
-      {/* FREQUÊNCIA */}
+      {/* PONTUAÇÃO DE FREQUÊNCIA */}
       <section className="BoxPerfil">
         <h3>Frequência na Academia</h3>
 
@@ -97,12 +94,6 @@ export default function PerfilAluno() {
           Complete 22 dias para ganhar ⚡ 1 Raio
         </span>
       </section>
-
-      {/* BOTÃO SAIR */}
-      <button className="BtnSairPerfil" onClick={() => navigate("/login")}>
-        <LogOut size={18} />
-        Sair
-      </button>
 
       <MenuInferior />
     </div>
