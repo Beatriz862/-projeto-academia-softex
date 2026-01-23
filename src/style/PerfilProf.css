@@ -1,0 +1,176 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= CONTAINER ================= */
+.PerfilContainer {
+  min-height: 100vh;
+  background: #f4f6fa;
+  padding-bottom: 90px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ================= HEADER ================= */
+.PerfilHeader {
+  background: #0b2a57;
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* ================= FOTO ================= */
+.FotoBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.FotoPerfil {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #0f3a78, #1f63c5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.BtnFoto {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1f63c5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ================= BOX ================= */
+.BoxPerfil {
+  background: #ffffff;
+  margin: 14px 16px;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.BoxPerfil h3 {
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: #0b2a57;
+}
+
+/* ================= CAMPOS ================= */
+.Campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.Campo label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b2a57;
+}
+
+.Campo input {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  background: #eaeaea;
+  font-size: 12px;
+  outline: none;
+}
+
+.Linha {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ================= CALENDÁRIO ================= */
+.LegendaCalendario {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.Calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.DiaCalendario {
+  height: 36px;
+  border-radius: 10px;
+  background: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0b2a57;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.DiaCalendario:hover {
+  background: #d6dbea;
+}
+
+.DiaCalendario.marcado {
+  background: linear-gradient(180deg, #0f3a78, #1f63c5);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 58, 120, 0.35);
+}
+
+/* ================= BOTÃO SAIR ================= */
+.BtnSairPerfil {
+  margin: 20px 16px 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #0b2a57;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.BtnSairPerfil:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 480px) {
+  .Linha {
+    flex-direction: column;
+  }
+
+  .Calendario {
+    gap: 6px;
+  }
+
+  .DiaCalendario {
+    height: 34px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,157 @@
+/* CONTAINER */
+.tipos-container {
+  min-height: 100vh;
+  background: #0b1f3b;
+  padding-bottom: 90px;
+  position: relative;
+}
+
+/* HEADER */
+.tipos-header {
+  background: #071a33;
+  padding: 14px 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.btn-menu {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* MENU LATERAL DIREITO */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  right: -240px;
+  width: 220px;
+  height: 100%;
+  background: #071a33;
+  padding: 20px;
+  transition: right 0.3s ease;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.menu-lateral.aberto {
+  right: 0;
+}
+
+.btn-sair {
+  background: #ff4d4d;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+/* CONTEÚDO */
+.tipos-content {
+  padding: 16px;
+}
+
+.titulo {
+  color: #a7e800;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.subtitulo {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* ADD */
+.add-tipo {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.add-tipo input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-weight: 600;
+}
+
+.add-tipo button {
+  background: #a7e800;
+  border: none;
+  border-radius: 12px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #08224c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* LISTA */
+.lista-tipos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-tipo {
+  background: linear-gradient(135deg, #0f2e5c, #143f7d);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.card-tipo:hover {
+  transform: scale(1.02);
+}
+
+.tipo-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.btn-remover {
+  background: #ff4d4d;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  color: #fff;
+  cursor: pointer;
+}

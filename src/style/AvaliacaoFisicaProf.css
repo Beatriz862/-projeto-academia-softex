@@ -1,0 +1,139 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* CONTAINER */
+.AvaliacaoContainer {
+  min-height: 100vh;
+  background: #f4f6fa;
+  padding-bottom: 100px;
+  position: relative;
+}
+
+/* HEADER */
+.AvaliacaoHeader {
+  background: #071a33;
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.HeaderUser {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.MenuIcon {
+  cursor: pointer;
+}
+
+/* =============================== */
+/* MENU LATERAL (PEQUENO / PILL) */
+/* =============================== */
+.MenuLateral {
+ position: absolute;
+  top: 60px;
+  right: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+/* BOTÃO DO MENU */
+.MenuLateral button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  color: #071a33;
+}
+
+/* TÍTULO */
+.TituloPagina {
+  margin: 20px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #071a33;
+}
+
+/* CARD */
+.Card {
+  background: #ffffff;
+  margin: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.CardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.Card h3 {
+  font-size: 16px;
+  font-weight: 900;
+  color: #071a33;
+}
+
+.Card p {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #000000;
+}
+
+/* BOTÃO EDITAR */
+.BtnEditar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #071a33;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.BtnEditar:hover {
+  background: #0b2a57;
+}
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+  .TituloPagina {
+    font-size: 20px;
+  }
+
+  .Card {
+    margin: 12px;
+  }
+
+  .MenuLateral {
+    top: 56px;
+    padding: 5px 8px;
+  }
+
+  .MenuLateral button {
+    font-size: 12px;
+  }
+}
