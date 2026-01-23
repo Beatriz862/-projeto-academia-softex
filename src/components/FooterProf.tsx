@@ -4,7 +4,6 @@ import {
   BarChart3,
   ClipboardList,
   Layers,
-  Trophy,
   User,
 } from "lucide-react";
 
@@ -30,7 +29,6 @@ export default function FooterProf() {
         <BarChart3 />
         <span>Prescrição</span>
       </button>
-
 
       <button onClick={() => navigate("/PerfilProf")}>
         <User />

@@ -1,8 +1,13 @@
 import { useParams } from "react-router-dom";
-import "../style/Exercicios.css"
+import "../style/Exercicios.css";
+import FooterAluno from "../components/FooterAluno";
 
-export default function Exercicios() {
-  const { treinoId } = useParams();
+type RouteParams = {
+  treinoId?: string;
+};
+
+export default function ExerciciosProf() {
+  const { treinoId } = useParams<RouteParams>();
 
   const exercicios = [
     { id: 1, nome: "Supino reto" },
@@ -22,7 +27,7 @@ export default function Exercicios() {
         </div>
       ))}
 
-        {/* RODAPÉ */}
+      {/* RODAPÉ */}
       <FooterAluno />
     </div>
   );

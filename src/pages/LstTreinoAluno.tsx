@@ -1,4 +1,4 @@
-import { Menu, User } from "lucide-react";
+import { User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import "../style/LstTreinoAluno.css";
 import CircularChart from "../components/CircularChart";
@@ -17,7 +17,11 @@ interface CardTreinoAlunoProps {
   imagem?: string;
 }
 
-const CardTreinoAluno = ({ titulo, professor, imagem }: CardTreinoAlunoProps) => {
+const CardTreinoAluno = ({
+  titulo,
+  professor,
+  imagem,
+}: CardTreinoAlunoProps) => {
   const navigate = useNavigate();
 
   return (
@@ -64,45 +68,44 @@ export default function LstTreinoAluno() {
         </div>
 
         <div className="ListaDeTreinos">
-        <CardTreinoAluno
-          titulo="Peito e Bíceps"
-          professor="Paulo Pascal"
-          imagem={imgDefaultMusculo}
-        />
+          <CardTreinoAluno
+            titulo="Peito e Bíceps"
+            professor="Paulo Pascal"
+            imagem={imgDefaultMusculo}
+          />
 
-        <CardTreinoAluno
-          titulo="Costas e Tríceps"
-          professor="Juliana Castro"
-          imagem={costasImg}
-        />
+          <CardTreinoAluno
+            titulo="Costas e Tríceps"
+            professor="Juliana Castro"
+            imagem={costasImg}
+          />
 
-        <CardTreinoAluno
-          titulo="Pernas"
-          professor="Marcos Ventura"
-          imagem={pernasImg}
-        />
+          <CardTreinoAluno
+            titulo="Pernas"
+            professor="Marcos Ventura"
+            imagem={pernasImg}
+          />
 
-        <CardTreinoAluno
-          titulo="Ombros"
-          professor="Amanda Dias"
-          imagem={ombrosImg}
-        />
+          <CardTreinoAluno
+            titulo="Ombros"
+            professor="Amanda Dias"
+            imagem={ombrosImg}
+          />
 
-        <CardTreinoAluno
-          titulo="HIIT"
-          professor="Roberto Maia"
-          imagem={hiitImg}
-        />
+          <CardTreinoAluno
+            titulo="HIIT"
+            professor="Roberto Maia"
+            imagem={hiitImg}
+          />
 
-        <CardTreinoAluno
-          titulo="Abdômen"
-          professor="Clara Nogueira"
-          imagem={absImg}
-        />
+          <CardTreinoAluno
+            titulo="Abdômen"
+            professor="Clara Nogueira"
+            imagem={absImg}
+          />
         </div>
       </main>
 
-    
       <FooterAluno />
     </div>
   );

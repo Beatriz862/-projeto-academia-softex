@@ -17,7 +17,11 @@ type Exercicio = {
   series: Serie[];
 };
 
-export default function Exercicios() {
+type ExerciciosProps = {
+  modo: "professor" | "aluno";
+};
+
+export default function Exercicios({ modo }: ExerciciosProps) {
   const [exercicios, setExercicios] = useState<Exercicio[]>([
     {
       id: 1,
@@ -71,9 +75,7 @@ export default function Exercicios() {
 
   function alterarPeso(exId: number, peso: number) {
     setExercicios((prev) =>
-      prev.map((ex) =>
-        ex.id === exId ? { ...ex, peso } : ex
-      )
+      prev.map((ex) => (ex.id === exId ? { ...ex, peso } : ex))
     );
   }
 
@@ -93,7 +95,9 @@ export default function Exercicios() {
         <img src={peitoImg} alt="Peito e Bíceps" />
       </div>
 
-      <h2 className="TituloSessao">Peito e Bíceps</h2>
+      <h2 className="TituloSessao">
+        Peito e Bíceps {modo === "professor" && "(Professor)"}
+      </h2>
 
       {/* LISTA DE EXERCÍCIOS */}
       <div className="ListaExercicios">
@@ -124,10 +128,7 @@ export default function Exercicios() {
                 type="number"
                 value={exercicio.peso}
                 onChange={(e) =>
-                  alterarPeso(
-                    exercicio.id,
-                    Number(e.target.value)
-                  )
+                  alterarPeso(exercicio.id, Number(e.target.value))
                 }
               />
               <span>kg</span>

@@ -1,7 +1,6 @@
 import {
   ClipboardList,
   Layers,
-  BarChart3,
   Trophy,
   User,
   Menu,
@@ -17,7 +16,6 @@ export default function DashboardAluno() {
 
   return (
     <div className="TelaDashboard">
-     
       <header className="HeaderDashboard">
         <div className="HeaderUsuario">
           <User size={26} />
@@ -31,12 +29,10 @@ export default function DashboardAluno() {
         >
           <Menu size={22} />
         </button>
-      </header> 
+      </header>
 
-      
       <h2 className="TituloDashboard">Página Inicial</h2>
 
-      
       <main className="ConteudoDashboard">
         <div className="GraficoContainer">
           <CircularChart value={65} />

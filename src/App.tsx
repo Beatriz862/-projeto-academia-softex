@@ -30,8 +30,14 @@ export default function App() {
         {/* ================= ALUNO ================= */}
         <Route path="/DashboardAluno" element={<DashboardAluno />} />
         <Route path="/LstTreinoAluno" element={<Treinos />} />
-        <Route path="/exercicios" element={<Exercicios />} />
-        <Route path="/AvaliacacaoFisicaAluno" element={<AvaliacaoFisicaAluno />} />
+        <Route
+          path="/exercicios"
+          element={<Exercicios modo="aluno" />}
+        />
+        <Route
+          path="/AvaliacacaoFisicaAluno"
+          element={<AvaliacaoFisicaAluno />}
+        />
         <Route path="/Gameficacao" element={<Gameficacao />} />
         <Route path="/PerfilAluno" element={<PerfilAluno />} />
 
@@ -40,9 +46,12 @@ export default function App() {
         <Route path="/PrescricaoTreino" element={<PrescricaoTreino />} />
         <Route path="/tipos-de-treino/:alunoId" element={<TiposDeTreino />} />
         <Route path="/AvaliacaoFisicaProf" element={<AvaliacaoFisicaProf />} />
-        <Route path="/exercicios/:treinoId" element={<ExerciciosProfessor />} />
-        
-        {/* 👉 mesma página de exercícios, mas em modo PROFESSOR */}
+        <Route
+          path="/exercicios/:treinoId"
+          element={<ExerciciosProfessor />}
+        />
+
+        {/* mesma página de exercícios, mas em modo PROFESSOR */}
         <Route
           path="/exercicios-prof/:treinoId"
           element={<Exercicios modo="professor" />}

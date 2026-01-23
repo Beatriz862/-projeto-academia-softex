@@ -1,10 +1,10 @@
+// Cálculo dos dias consecutivos de treino
 
-
-  {/* Calculo dos dias consecutivos  */}
-
-function registrarTreino() {
+export function registrarTreino(): void {
   const hoje = new Date().toISOString().split("T")[0];
-  const dias = JSON.parse(localStorage.getItem("diasTreino") || "[]");
+  const dias: string[] = JSON.parse(
+    localStorage.getItem("diasTreino") || "[]"
+  );
 
   if (!dias.includes(hoje)) {
     dias.push(hoje);
@@ -12,8 +12,10 @@ function registrarTreino() {
   }
 }
 
-function calcularStreak() {
-  const dias = JSON.parse(localStorage.getItem("diasTreino") || "[]").sort();
+export function calcularStreak(): number {
+  const dias: string[] = JSON.parse(
+    localStorage.getItem("diasTreino") || "[]"
+  ).sort();
 
   if (dias.length === 0) return 0;
 
@@ -24,7 +26,8 @@ function calcularStreak() {
     const anterior = new Date(dias[i - 1]);
 
     const diff =
-      (atual.getTime() - anterior.getTime()) / (1000 * 60 * 60 * 24);
+      (atual.getTime() - anterior.getTime()) /
+      (1000 * 60 * 60 * 24);
 
     if (diff === 1) streak++;
     else break;
@@ -32,5 +35,3 @@ function calcularStreak() {
 
   return streak;
 }
-
-export default calcularStreak
